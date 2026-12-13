@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta de marca + descanso visual neutro cálido */
+  --color-brand-yellow: #f3e330;
+  --color-brand-red: #e23d1a;
+  --color-brand-ink: #100907;
+  --color-surface-ivory: #fbf6e6;
+
+  /* Tipografías */
+  --font-display: 'Archivo Black', sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radios diferenciados por jerarquía */
+  --radius-media: 24px;
+  --radius-panel: 20px;
+  --radius-button: 12px;
+  --radius-tag: 6px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-brand-yellow);
+    color: var(--color-brand-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-brand-yellow);
+    color: var(--color-brand-ink);
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  /* Archivo Black reservada para todos los títulos; DM Sans para cuerpo, botones y etiquetas */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-style: normal;
+    font-synthesis-weight: none;
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  h1 em, h2 em, h3 em, h4 em {
+    font-family: inherit;
+    font-style: normal;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--color-brand-ink);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-synthesis-weight: none;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Skeleton loader discreto */
+.skeleton-surface {
+  background-color: var(--color-brand-ink);
+  opacity: 0.08;
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeletonPulse {
+  0%, 100% {
+    opacity: 0.06;
+  }
+  50% {
+    opacity: 0.14;
+  }
+}
+
+/* Ilustración SVG con dibujo inicial contenido */
+.svg-draw-line {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: drawStroke 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.svg-draw-steam {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  animation: drawStroke 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Reveal de scroll sutil (250-350ms, no bloqueante) */
+.scroll-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.reveal-pending {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.scroll-reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skeleton-surface,
+  .svg-draw-line,
+  .svg-draw-steam {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal.reveal-pending,
+  .scroll-reveal.reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

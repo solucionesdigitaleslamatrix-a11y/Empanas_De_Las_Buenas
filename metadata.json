@@ -1,0 +1,8 @@
+{
+  "name": "Empanadas de las buenas",
+  "description": "Restaurante tradicional colombiano en Kennedy, Bogotá. Empanadas artesanales crocantes con ají de la casa, parrilla, comidas rápidas y bebidas refrescantes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
