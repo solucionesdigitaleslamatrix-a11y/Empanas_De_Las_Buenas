@@ -1,6 +1,6 @@
 import React from 'react';
 import { Phone, ArrowDownRight } from 'lucide-react';
-import { BUSINESS_INFO } from '../data/restaurantData';
+import { assetPath, BUSINESS_INFO } from '../data/restaurantData';
 import {
   EmpanadaSteamIllustration,
   SkeletonImage,
@@ -76,7 +76,7 @@ export function HeroSection({ onExploreMenu }: HeroSectionProps) {
             <div className="relative">
               <div className="rounded-[24px] border-2 border-[#100907] overflow-hidden aspect-[4/3] bg-[#fbf6e6]">
                 <SkeletonImage
-                  src="/assets/aistudio/EMPANADA_-_BEBIDAS_f71a68a0.jpeg"
+                  src={assetPath('assets/aistudio/EMPANADA_-_BEBIDAS_f71a68a0.jpeg')}
                   alt="Empanadas artesanales doradas servidas con cascos de limón, ají de la casa y limonada fría"
                   priority={true}
                   className="w-full h-full object-cover"

@@ -26,6 +26,18 @@ export interface FaqItem {
   answer: string;
 }
 
+const rawBaseUrl =
+  typeof import.meta !== 'undefined' &&
+  (import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env?.BASE_URL
+    ? (import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env!.BASE_URL!
+    : '/';
+
+const normalizedBaseUrl = rawBaseUrl.endsWith('/') ? rawBaseUrl : `${rawBaseUrl}/`;
+
+export function assetPath(relativePath: string): string {
+  return `${normalizedBaseUrl}${relativePath.replace(/^\/+/, '')}`;
+}
+
 export const BUSINESS_INFO = {
   name: 'Empanadas de las buenas',
   sector: 'Gastronomía tradicional colombiana',
@@ -43,7 +55,7 @@ export const BUSINESS_INFO = {
   facebookUrl: 'https://www.facebook.com/Empanadasdelasbuenas/?locale=es_LA',
   instagramHandle: '@empanadasdb',
   instagramUrl: 'https://www.instagram.com/empanadasdb/?hl=es',
-  logoSrc: '/assets/aistudio/LOGO_c0654fb7.png',
+  logoSrc: assetPath('assets/aistudio/LOGO_c0654fb7.png'),
   payments: 'Efectivo y tarjetas',
 };
 
@@ -173,7 +185,7 @@ export const FEATURED_SCENES: FeaturedScene[] = [
     tag: 'Producto estrella',
     caption: 'Bandejas con empanadas doradas, cascos de limón fresco, ají de la casa y bebida fría.',
     dishesShown: ['Empanada de carne', 'Empanada de pollo', 'Empanada mixta'],
-    image: '/assets/aistudio/EMPANADA_-_BEBIDAS_f71a68a0.jpeg',
+    image: assetPath('assets/aistudio/EMPANADA_-_BEBIDAS_f71a68a0.jpeg'),
     imageAlt: 'Bandejas de empanadas colombianas doradas acompañadas de ají de la casa, limones y limonada',
   },
   {
@@ -182,7 +194,7 @@ export const FEATURED_SCENES: FeaturedScene[] = [
     tag: 'Mesa compartida',
     caption: 'Vista de mesa con churrasco, patacón gratinado, hamburguesa, perro, salchipapas, empanadas y bebidas.',
     dishesShown: ['Churrasco', 'Patacón gratinado', 'Limonada de hierbabuena'],
-    image: '/assets/aistudio/TODOS_LOS_PRODUCTOS_8d4d4cfe.jpeg',
+    image: assetPath('assets/aistudio/TODOS_LOS_PRODUCTOS_8d4d4cfe.jpeg'),
     imageAlt: 'Mesa servida en el salón con churrasco, empanadas abiertas, patacones gratinados, salchipapas, hamburguesa, perro y bebidas',
   },
   {
@@ -191,7 +203,7 @@ export const FEATURED_SCENES: FeaturedScene[] = [
     tag: 'Antojo y cena',
     caption: 'Hamburguesa doble, perro caliente con queso gratinado, ají y canasta tradicional de empanadas.',
     dishesShown: ['Combo hamburguesa doble carne', 'Perros calientes con papas'],
-    image: '/assets/aistudio/PERRO_-_HAMBURGUESA_8c012672.jpeg',
+    image: assetPath('assets/aistudio/PERRO_-_HAMBURGUESA_8c012672.jpeg'),
     imageAlt: 'Hamburguesa doble carne, perro caliente gratinado, salsa ají y canasta de empanadas',
   },
   {
@@ -200,7 +212,7 @@ export const FEATURED_SCENES: FeaturedScene[] = [
     tag: 'Servicio en mesa',
     caption: 'Platos servidos en las mesas del restaurante con servilletero de marca y ají verde.',
     dishesShown: ['Perros calientes con papas', 'Salchipapas'],
-    image: '/assets/aistudio/PERRO_-_PATACON_68861a74.jpeg',
+    image: assetPath('assets/aistudio/PERRO_-_PATACON_68861a74.jpeg'),
     imageAlt: 'Perro caliente gratinado con papas a la francesa, salchipapas con patacón y mesas del restaurante',
   },
 ];

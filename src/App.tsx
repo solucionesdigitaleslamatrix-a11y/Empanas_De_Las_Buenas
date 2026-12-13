@@ -14,9 +14,15 @@ import { ContactAndLocationSection } from './components/ContactAndLocationSectio
 import { Footer } from './components/Footer';
 import { LegalPageView, NotFoundView } from './components/LegalAndNotFoundViews';
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
 function normalizePath(pathname: string): string {
-  if (!pathname || pathname === '/') return '/';
-  return pathname.replace(/\/+$/, '') || '/';
+  const withoutBase =
+    BASE_PATH && pathname.startsWith(BASE_PATH)
+      ? pathname.slice(BASE_PATH.length)
+      : pathname;
+  if (!withoutBase || withoutBase === '/') return '/';
+  return withoutBase.replace(/\/+$/, '') || '/';
 }
 
 export default function App() {
@@ -77,7 +83,8 @@ export default function App() {
   const navigate = (path: string, hash?: string) => {
     const normalized = normalizePath(path);
     if (normalized !== currentPath) {
-      window.history.pushState({}, '', normalized + (hash || ''));
+      const targetUrl = `${BASE_PATH}${normalized === '/' ? '/' : normalized}${hash || ''}`;
+      window.history.pushState({}, '', targetUrl);
       setCurrentPath(normalized);
       if (!hash) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
